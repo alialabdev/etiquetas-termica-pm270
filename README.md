@@ -16,7 +16,7 @@ Gratis, sin anuncios, sin cuentas y sin enviar tus datos a ningún sitio.</p>
   <a href="LICENSE"><img alt="licencia" src="https://img.shields.io/github/license/alialabdev/etiquetas-termica-pm270?label=licencia&color=555"></a>
 </p>
 
-<p align="center"><a href="#cómo-usarla">Cómo usarla</a> · <a href="#qué-puedes-hacer">Qué puedes hacer</a> · <a href="#consejos-y-problemas-frecuentes">Problemas frecuentes</a> · <a href="#seguridad-y-privacidad">Privacidad</a> · <a href="#para-desarrolladores">Desarrolladores</a> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="#cómo-usarla">Cómo usarla</a> · <a href="#qué-puedes-hacer">Qué puedes hacer</a> · <a href="#qué-está-probado">Qué está probado</a> · <a href="#consejos-y-problemas-frecuentes">Problemas frecuentes</a> · <a href="#seguridad-y-privacidad">Privacidad</a> · <a href="#para-desarrolladores">Desarrolladores</a> · <a href="README.en.md">English</a></p>
 
 <p align="center"><img src="docs/fotos/pm270-alialab.jpg" alt="Impresora PM270 imprimiendo una etiqueta diseñada con la app" width="520"></p>
 
@@ -94,6 +94,20 @@ Todo esto sale de la galería de la app con un toque, y luego lo cambias a tu gu
     <img src="docs/capturas/galeria.png" alt="Galería de pasatiempos" width="560"><br><sub>Galería: plantillas, marcos, pasatiempos, colorear, QR…</sub></td>
   </tr>
 </table>
+
+## Qué está probado
+
+Esta app la pruebo yo solo con mi impresora, así que no puedo probarlo todo. Esto es lo que he comprobado a día de hoy con la impresora real:
+
+| Sistema y conexión | Etiquetas 54×30 mm (el rollo que viene con la impresora) | Otras etiquetas | Rollo continuo |
+| --- | --- | --- | --- |
+| Windows, Chrome o Edge, Bluetooth (puerto COM) | Probado, funciona | Sin probar | Sin probar |
+| Android, APK, Bluetooth | Probado, funciona | Sin probar | Sin probar |
+| macOS, Chrome, Bluetooth (puerto serie) | Sin probar | Sin probar | Sin probar |
+| macOS, Chrome, Bluetooth LE | Sin probar | Sin probar | Falla: sale un rectángulo negro ([#3](../../issues/3)) |
+| Linux y otros | Sin probar | Sin probar | Sin probar |
+
+Si la usas con otro sistema u otro papel, cuéntame en [Issues](../../issues) si te funciona o no, y lo añado a la tabla.
 
 ## Consejos y problemas frecuentes
 

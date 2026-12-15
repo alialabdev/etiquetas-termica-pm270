@@ -16,7 +16,7 @@ Free, no ads, no accounts, and your data never leaves your device.</p>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/alialabdev/etiquetas-termica-pm270?label=license&color=555"></a>
 </p>
 
-<p align="center"><a href="#how-to-use-it">How to use it</a> · <a href="#what-you-can-make">What you can make</a> · <a href="#tips-and-troubleshooting">Troubleshooting</a> · <a href="#security-and-privacy">Privacy</a> · <a href="#for-developers">Developers</a> · <a href="README.md">Español</a></p>
+<p align="center"><a href="#how-to-use-it">How to use it</a> · <a href="#what-you-can-make">What you can make</a> · <a href="#what-has-been-tested">What has been tested</a> · <a href="#tips-and-troubleshooting">Troubleshooting</a> · <a href="#security-and-privacy">Privacy</a> · <a href="#for-developers">Developers</a> · <a href="README.md">Español</a></p>
 
 <p align="center"><img src="docs/fotos/pm270-alialab.jpg" alt="PM270 printer printing a label designed with the app" width="520"></p>
 
@@ -96,6 +96,20 @@ All of these come from the app's gallery in one tap, and then you change them as
     <img src="docs/capturas/galeria.png" alt="Puzzle gallery" width="560"><br><sub>Gallery: templates, frames, puzzles, colouring, QR…</sub></td>
   </tr>
 </table>
+
+## What has been tested
+
+I test this app on my own, with my own printer, so I can't test everything. This is what I have checked so far with the real printer:
+
+| System and connection | 54×30 mm labels (the roll that comes with the printer) | Other labels | Continuous roll |
+| --- | --- | --- | --- |
+| Windows, Chrome or Edge, Bluetooth (COM port) | Tested, works | Not tested | Not tested |
+| Android, APK, Bluetooth | Tested, works | Not tested | Not tested |
+| macOS, Chrome, Bluetooth (serial port) | Not tested | Not tested | Not tested |
+| macOS, Chrome, Bluetooth LE | Not tested | Not tested | Fails: prints a black rectangle ([#3](../../issues/3)) |
+| Linux and others | Not tested | Not tested | Not tested |
+
+If you use it with another system or paper, let me know in [Issues](../../issues) whether it works, and I'll add it to the table.
 
 ## Tips and troubleshooting
 
