@@ -1,6 +1,7 @@
 # Compila la app Android (APK) con la web de la carpeta web/ dentro.
-# - En cualquier rama: publica la APK como prerelease «apk-prueba» (se sustituye cada vez).
 # - En main: publica la versión vX en Releases.
+# - En otras ramas: NO publica nada en Releases. La APK queda solo como archivo del
+#   run de Actions (pestaña Actions > el run > Artifacts) durante 3 días, para probarla.
 # Firma: con la clave propia de la app (secretos FIRMA_P12 y FIRMA_CLAVE), así cada versión
 # nueva se instala encima de la anterior. Ver el paso «Firmar APK».
 name: APK Android
@@ -98,9 +99,11 @@ jobs:
         with:
           name: apk
           path: salida/*.apk
-          retention-days: 14
+          retention-days: ${{ github.ref_name == 'main' && 14 || 3 }}
 
   publicar:
+    # Solo main publica en Releases. Las ramas no publican nada.
+    if: github.ref_name == 'main'
     needs: compilar
     runs-on: ubuntu-latest
     permissions:
@@ -144,8 +147,4 @@ jobs:
             } > notas.md
             gh release create "v$VERSION" "$APK" --target "$GITHUB_SHA" \
               --title "Etiquetas PM270 $VERSION" --notes-file notas.md
-          else
-            gh release delete apk-prueba --yes --cleanup-tag || true
-            gh release create apk-prueba "$APK" --prerelease --target "$GITHUB_SHA" \
-              --title "APK de prueba" --notes "Compilada desde la rama ${RAMA}. Solo para probar."
           fi
