@@ -2668,7 +2668,8 @@ function makeBleWriter(ch) {
       queue = job.catch(() => {});
       return job;
     },
-    releaseLock() {}
+    releaseLock() {},
+    ble: true
   };
   async function sendAll(bytes) {
       for (let i = 0; i < bytes.length; ) {
@@ -2867,6 +2868,11 @@ function buildPrintJob(src = canvas) {
     }
   }
 
+  // Por puerto serie se mantiene el orden original (PRINT antes de BITMAP), que funciona.
+  // Por Bluetooth LE la imagen llega en muchos paquetes pequeños y la impresora podría
+  // empezar a imprimir antes de recibirla entera (issue #3: rectángulo negro). Ahí se usa
+  // el orden habitual de TSPL: primero la imagen y después PRINT.
+  const printFirst = !(state.serialWriter && state.serialWriter.ble);
   const gapLine = $("chkSendGap").checked ? `GAP ${Number($("gapMm").value) || 0} mm,0 mm\r\n` : "";
   const header =
     `SIZE ${getSizeWidthMm().toFixed(1)} mm,${Number(heightMm).toFixed(1)} mm\r\n` +
@@ -2874,9 +2880,9 @@ function buildPrintJob(src = canvas) {
     `DIRECTION 0,0\r\n` +
     `DENSITY ${density}\r\n` +
     `CLS\r\n` +
-    `PRINT 1\r\n` +
+    (printFirst ? `PRINT 1\r\n` : ``) +
     `BITMAP 0,${my},${wBytes},${h},1,`;
-  const footer = `ALLEND\r\n\r\n`;
+  const footer = (printFirst ? `` : `\r\nPRINT 1\r\n`) + `ALLEND\r\n\r\n`;
 
   const enc = new TextEncoder();
   const hBytes = enc.encode(header);
